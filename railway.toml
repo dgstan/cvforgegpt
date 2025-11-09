@@ -1,0 +1,10 @@
+[project]
+name = "cvforge"
+
+[services.cvforge]
+build = { builder = "Dockerfile" }
+start = { cmd = "pnpm start" }
+
+[services.db]
+plan = "starter"
+type = "postgres"

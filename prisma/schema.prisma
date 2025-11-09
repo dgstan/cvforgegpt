@@ -1,0 +1,44 @@
+// This schema defines the database models for CVForge. The application uses
+// PostgreSQL hosted on Neon by default. When running locally via Docker
+// Compose the DATABASE_URL should point at the included Postgres service.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String?
+  email     String   @unique
+  password  String?
+  image     String?
+  premium   Boolean  @default(false)
+  drafts    Draft[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Draft {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id])
+  anonId    String?  @unique
+  data      Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Template {
+  id        String   @id @default(cuid())
+  name      String
+  thumbnail String
+  themeJson Json
+  premium   Boolean
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
